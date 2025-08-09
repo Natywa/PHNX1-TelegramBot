@@ -1,0 +1,14 @@
+
+services:
+  - type: worker
+    name: phnx1-telegram-bot
+    env: python
+    plan: free
+    autoDeploy: true
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: TELEGRAM_TOKEN
+        sync: false
+      - key: ADMINS
+        sync: false
